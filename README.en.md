@@ -81,7 +81,7 @@ Design files are created in **EasyEDA Pro**; the firmware is **C99** against the
 | Adjustable outputs 1 / 2 | XL4015 buck, adjustable | WH148 potentiometer |
 | Switching frequency | ~180 kHz (XL4015) | |
 | On-board fuses | 1206L200/6NR (2 A) ×3 | One per input |
-| PCB size | 100 mm × 100 mm | 2-layer |
+| PCB size | 100 mm × 100 mm | 4-layer (2 signal + 2 plane) |
 
 ### Power Expansion Board
 
@@ -95,7 +95,7 @@ Design files are created in **EasyEDA Pro**; the firmware is **C99** against the
 | Debug | SWD / GPIO expansion | |
 | Supply | +5 V from the power board | |
 | Outputs | +5 V, +3.3 V, ±5 V, ADJ, BUCK | XH2.54-2P, grouped by rail |
-| Channels | 4 voltage + 4 current | 4 rails monitored |
+| Channels | 4 current + 2 voltage | 4 current (INA4181), 2 voltage (VCCBUCK, ADJ dividers) |
 | PCB size | 100 mm × 100 mm | 2-layer |
 
 > [!NOTE]
@@ -214,6 +214,7 @@ cd OpenPowerLab
 | IC | Function | Qty |
 | --- | --- | --- |
 | XL4015E1 | 5 A step-down DC-DC | 2 |
+| LMR14050SDDAR | 5 A step-down DC-DC (U15) | 1 |
 | XL6019E1 | Inverting DC-DC (−5 V) | 1 |
 | AMS1117-3.3 | 3.3 V LDO | 1 |
 | CH224K | USB-C PD sink controller | 1 |
@@ -235,8 +236,8 @@ cd OpenPowerLab
 | BLM21PG221SN1D | Ferrite bead (supply filtering) | 1 |
 
 - Connector groups: 8× +5 V, 8× +3.3 V, 8× ±5 V, ADJ, 6× BUCK, plus 6× XH2.54-3P signal headers and 5× 5.08 mm terminals
-- Current sensing: 50 mΩ shunts, INA4181 gain 20 V/V, ≈ ±3.3 A full scale
-- Voltage sensing: 68 kΩ / 10 kΩ dividers, ≈ 25.7 V maximum
+- Current sensing: 50 mΩ shunts (R1–R4), INA4181 gain 20 V/V, ≈ ±3.3 A full scale
+- Voltage sensing: 2 channels — ADJ via 68 kΩ / 10 kΩ (7.8:1, ≈ 25.7 V max), VCCBUCK via 39 kΩ / 10 kΩ (4.9:1, ≈ 16.2 V max)
 
 ## Bill of Materials
 
@@ -252,7 +253,8 @@ Components are sourced mainly from **LCSC**; the BOM files include LCSC part num
 - **Expansion board design files**: The editable [POWER.epro2](hardware/power-board/source/POWER.epro2) contains the expansion schematic (`Board2 → Schematic3 → P1`) and layout (`PCB2`). Separate expansion-board Gerbers have yet to be published.
 - **Firmware project**: the Keil MDK project is not committed yet — only sources are available
 - **Firmware maturity**: skeleton implementation; calibration and alarm features are incomplete
-- **Pin conflicts**: PA5 / PA6 / PA7 are shared between ADC current sensing and SPI1 (OLED); this must be resolved in the final hardware revision
+- **Pin assignment**: the built board uses PA0–PA3 for the INA4181 current outputs, PA4 / PA5 for the voltage dividers and PA6 / PA7 for SPI1 (OLED). The earlier "PA5 / PA6 / PA7 conflict" note did not match the built hardware and has been corrected.
+- **BOM resistor part numbers**: R1–R4 (50 mΩ), R5 (39 kΩ) and R7 (68 kΩ) carry the correct `Value`, but their device and Manufacturer Part still point at the 10 kΩ `0805W8F1002T5E` (C17414). Hand assembly following the Value is fine, **but an outsourced PCBA run from this BOM would place 10 kΩ everywhere**. Replace these parts with the correct LCSC numbers before ordering.
 - **Electrical data**: current limits, ripple, efficiency and thermal behaviour are nominal, not measured
 - **Protection**: OCP / OVP / short-circuit / reverse-polarity behaviour is not fully validated
 

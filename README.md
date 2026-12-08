@@ -86,7 +86,7 @@ OpenPowerLab 是一个开源硬件项目，包含两个互补的模块：
 | 可调输出 2 (BUCK) | XL4015 降压可调 | 电位器 WH148 调节 |
 | 开关频率 | ~180 kHz (XL4015) | |
 | 板载保险丝 | 1206L200/6NR (2A) x3 | 多路输入独立保险 |
-| PCB 尺寸 | 100 mm × 100 mm | 双层板 |
+| PCB 尺寸 | 100 mm × 100 mm | 四层板（2 信号层 + 2 平面层） |
 
 ### 电源拓展板规格
 
@@ -100,7 +100,7 @@ OpenPowerLab 是一个开源硬件项目，包含两个互补的模块：
 | 通信接口 | SWD 调试 / GPIO 扩展 | |
 | 输入电压 | +5 V | 由电源板 +5 V 供电 |
 | 输出接口 | +5 V、+3.3 V、±5 V、ADJ、BUCK | XH2.54-2P 插座，分区排列 |
-| 通道数 | 4 路电压 + 4 路电流 | 可监测 4 路输出 |
+| 通道数 | 4 路电流 + 2 路电压 | 电流 4 路（INA4181），电压 2 路（VCCBUCK、ADJ 分压） |
 | PCB 尺寸 | 100 mm × 100 mm | 双层板 |
 
 > [!NOTE]
@@ -238,6 +238,7 @@ cd OpenPowerLab
 | 芯片 | 功能 | 数量 |
 | --- | --- | --- |
 | XL4015E1 | 5A 降压型 DC-DC 转换器 | 2 |
+| LMR14050SDDAR | 5A 降压型 DC-DC 转换器（U15） | 1 |
 | XL6019E1 | 升压型 DC-DC 转换器（-5V 负压） | 1 |
 | AMS1117-3.3 | 3.3 V 线性稳压器 | 1 |
 | CH224K | USB-C PD 诱骗控制器 | 1 |
@@ -284,8 +285,8 @@ cd OpenPowerLab
 - **SWD 接口**：PB12/SWDIO、PB13/SWCLK、PB14/PB15/GPIO
 
 **检测通道：**
-- 4 路电流检测：50 mΩ 采样电阻，INA4181 增益 20V/V，满量程约 ±3.3 A
-- 4 路电压检测：68 kΩ / 10 kΩ 分压网络，最大可测约 25.7 V
+- 4 路电流检测：50 mΩ 采样电阻（R1–R4），INA4181 增益 20 V/V，满量程约 ±3.3 A
+- 2 路电压检测：ADJ 用 68 kΩ / 10 kΩ（7.8:1，最大约 25.7 V）；VCCBUCK 用 39 kΩ / 10 kΩ（4.9:1，最大约 16.2 V）
 
 详细信息请参考 [电源拓展板 README](hardware/monitoring-board/README.md) 和 [BOM 清单](hardware/monitoring-board/BOM.csv)。
 
@@ -303,7 +304,8 @@ cd OpenPowerLab
 - **拓展板设计文件**：[POWER.epro2](hardware/power-board/source/POWER.epro2) 内含 `Board2 → Schematic3 → P1` 和 `PCB2`。拓展板独立 Gerber 尚未单独发布。
 - **固件工程文件**：Keil MDK 工程（`firmware/MDK-ARM/`）尚未提交，当前仅有源码
 - **固件**：拓展板固件为骨架版本，校准和告警功能待完善
-- **引脚复用**：拓展板 PA5 / PA6 / PA7 同时用作 ADC 电流采样输入与 SPI1（OLED）引脚，二者存在复用冲突，需在最终版硬件中确认取舍（见 [拓展板引脚分配](hardware/monitoring-board/README.md)）
+- **引脚分配**：实板为 PA0–PA3 接 INA4181 四路电流输出，PA4 / PA5 接电压分压，PA6 / PA7 作 SPI1（OLED）。此前「PA5 / PA6 / PA7 复用冲突」的说法与实板不符，已按网络表修正（见 [拓展板引脚分配](hardware/monitoring-board/README.md)）
+- **BOM 电阻料号**：R1–R4（50 mΩ）、R5（39 kΩ）、R7（68 kΩ）的元件 `Value` 正确，但器件与 Manufacturer Part 仍沿用 10 kΩ 的 `0805W8F1002T5E`（C17414）。手工按 Value 装配无问题，**但若据此 BOM 委外 PCBA，贴片机会全部装上 10 kΩ**。下单前必须先替换为与 Value 一致的正确料号。
 - **电气参数**：输出电流极限、纹波、效率、温升等参数均为标称值，未经过实际测试
 - **保护功能**：过流、过压、短路、反接等保护功能未经过完整验证
 
