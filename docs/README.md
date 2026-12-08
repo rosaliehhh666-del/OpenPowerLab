@@ -18,6 +18,7 @@
 | [hardware.md](hardware.md) | 系统框图、输入保护、稳压通道、USB-C PD、电流/电压检测电路、连接器引脚定义、PCB 设计说明 | 已随设计更新 |
 | [safety.md](safety.md) | 通用安全规则、上电检查清单、首次上电步骤、输入/输出安全、静电防护、故障排查、紧急处理 | 完整 |
 | [testing.md](testing.md) | 测试环境与仪器要求、电源板 7 项测试、拓展板 4 项测试、记录模板、合格判定标准 | 计划，未实测 |
+| [rev-b.md](rev-b.md) | rev B 规划：电压监测由 2 路扩展至 4 路，含 ADC 通道占用分析、引脚重分配、分压比建议、硬件与固件改动清单 | 规划，未实施 |
 | [../hardware/power-board/README.md](../hardware/power-board/README.md) | 可调电源板：规格、输入/输出接口、电路原理、核心元器件、制板说明 | 已验证部分标注 |
 | [../hardware/monitoring-board/README.md](../hardware/monitoring-board/README.md) | 电源拓展板：规格、接口分区、检测原理、引脚分配、校准方法 | 设计阶段 |
 | [../firmware/README.md](../firmware/README.md) | 固件架构、外设支持、引脚分配、串口协议、校准算法、开发计划 | 骨架版本 |

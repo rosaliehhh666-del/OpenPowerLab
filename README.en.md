@@ -270,6 +270,7 @@ Components are sourced mainly from **LCSC**; the BOM files include LCSC part num
 - [x] Build expansion board
 - [ ] Add expansion board assembly photos
 - [ ] v1.0 hardware release
+- [ ] v1.1: extend voltage monitoring to 4 channels to match the 4 current channels (see the [rev B plan](docs/rev-b.md))
 
 ## Contributing
 

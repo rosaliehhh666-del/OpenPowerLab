@@ -31,6 +31,7 @@
 - 统一「监测板 / 监测扩展板」命名为「电源拓展板」，与 CHANGELOG 中的重命名记录保持一致
 - 修正固件文档与 `board.h`：OLED 接口为 **SPI**（PA6/PA7 + PB0/PB1/PB2），删除已废弃的 I2C（PB6/PB7）引脚定义与文档描述
 - 更新版权年份为 2024-2026
+- 新增 `docs/rev-b.md`：rev B 规划，说明电压监测由 2 路扩展至 4 路的 ADC 通道占用分析、引脚重分配、分压比建议与改动清单
 - 新增 `.github/` Issue 与 Pull Request 模板
 
 ### 新增 (Added)
