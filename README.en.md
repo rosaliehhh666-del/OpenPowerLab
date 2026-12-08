@@ -81,7 +81,7 @@ Design files are created in **EasyEDA Pro**; the firmware is **C99** against the
 | Adjustable outputs 1 / 2 | XL4015 buck, adjustable | WH148 potentiometer |
 | Switching frequency | ~180 kHz (XL4015) | |
 | On-board fuses | 1206L200/6NR (2 A) ×3 | One per input |
-| PCB size | 100 mm × 100 mm | 4-layer (2 signal + 2 plane) |
+| PCB size | 100 mm × 100 mm | 4-layer (Top / Inner1 / Inner2 / Bottom) |
 
 ### Power Expansion Board
 
@@ -255,6 +255,7 @@ Components are sourced mainly from **LCSC**; the BOM files include LCSC part num
 - **Firmware maturity**: skeleton implementation; calibration and alarm features are incomplete
 - **Pin assignment**: the built board uses PA0–PA3 for the INA4181 current outputs, PA4 / PA5 for the voltage dividers and PA6 / PA7 for SPI1 (OLED). The earlier "PA5 / PA6 / PA7 conflict" note did not match the built hardware and has been corrected.
 - **BOM resistor part numbers**: R1–R4 (50 mΩ), R5 (39 kΩ) and R7 (68 kΩ) carry the correct `Value`, but their device and Manufacturer Part still point at the 10 kΩ `0805W8F1002T5E` (C17414). Hand assembly following the Value is fine, **but an outsourced PCBA run from this BOM would place 10 kΩ everywhere**. Replace these parts with the correct LCSC numbers before ordering.
+- **Gerber revision**: the previously published `gerber/power_expand.zip` was a **2-copper-layer export from 2026-10-09** (only `GTL` / `GBL`) and did not match the 4-layer design. It has been re-exported from the current design and now includes `Gerber_InnerLayer1.G1` and `Gerber_InnerLayer2.G2` — 4 copper layer files in total.
 - **Electrical data**: current limits, ripple, efficiency and thermal behaviour are nominal, not measured
 - **Protection**: OCP / OVP / short-circuit / reverse-polarity behaviour is not fully validated
 

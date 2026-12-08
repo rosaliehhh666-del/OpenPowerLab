@@ -261,7 +261,7 @@ Vmax = Vref_adc × (R_upper + R_lower) / R_lower
 
 ### 电源板 PCB
 
-- **层数**：4 层（Top / Inner1 / Inner2 平面层 / Bottom，2 信号层 + 2 平面层）
+- **层数**：4 层（Top / Inner1 / Inner2 / Bottom，其中 Inner1、Inner2 为平面层）
 - **板厚**：1.6 mm（建议）
 - **尺寸**：100 mm × 100 mm
 - **铜厚**：1 oz（大电流路径建议 2 oz）
