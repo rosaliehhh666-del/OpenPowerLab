@@ -286,7 +286,7 @@ cd OpenPowerLab
 
 **检测通道：**
 - 4 路电流检测：50 mΩ 采样电阻（R1–R4），INA4181 增益 20 V/V，满量程约 ±3.3 A
-- 2 路电压检测：ADJ 用 68 kΩ / 10 kΩ（7.8:1，最大约 25.7 V）；VCCBUCK 用 39 kΩ / 10 kΩ（4.9:1，最大约 16.2 V）
+- 2 路电压检测：ADJ 为 68 kΩ / 10 kΩ（7.8:1，上限约 25.7 V）；VCCBUCK 为 39 kΩ / 10 kΩ（4.9:1，上限约 16.2 V）
 
 详细信息请参考 [电源拓展板 README](hardware/monitoring-board/README.md) 和 [BOM 清单](hardware/monitoring-board/BOM.csv)。
 
@@ -304,9 +304,10 @@ cd OpenPowerLab
 - **拓展板设计文件**：[POWER.epro2](hardware/power-board/source/POWER.epro2) 内含 `Board2 → Schematic3 → P1` 和 `PCB2`。拓展板独立 Gerber 尚未单独发布。
 - **固件工程文件**：Keil MDK 工程（`firmware/MDK-ARM/`）尚未提交，当前仅有源码
 - **固件**：拓展板固件为骨架版本，校准和告警功能待完善
-- **引脚分配**：实板为 PA0–PA3 接 INA4181 四路电流输出，PA4 / PA5 接电压分压，PA6 / PA7 作 SPI1（OLED）。此前「PA5 / PA6 / PA7 复用冲突」的说法与实板不符，已按网络表修正（见 [拓展板引脚分配](hardware/monitoring-board/README.md)）
-- **BOM 电阻料号**：R1–R4（50 mΩ）、R5（39 kΩ）、R7（68 kΩ）的元件 `Value` 正确，但器件与 Manufacturer Part 仍沿用 10 kΩ 的 `0805W8F1002T5E`（C17414）。手工按 Value 装配无问题，**但若据此 BOM 委外 PCBA，贴片机会全部装上 10 kΩ**。下单前必须先替换为与 Value 一致的正确料号。
-- **Gerber 版本**：此前发布的 `gerber/power_expand.zip` 是 2026-10-09 导出的**两铜层旧版**（只含 `GTL` / `GBL`），与四层设计不符。现已按当前设计重新导出，包含 `Gerber_InnerLayer1.G1` 与 `Gerber_InnerLayer2.G2`，共 4 个铜层文件。
+- **引脚分配**：实板网络表显示，PA0–PA3 接 INA4181 四路电流输出，PA4 / PA5 接电压分压网络，PA6 / PA7 用作 SPI1（OLED），PB0–PB2 为 OLED 控制信号。早期文档记载的「PA5 / PA6 / PA7 复用冲突」与实板不符，现已依据网络表更正（见 [拓展板引脚分配](hardware/monitoring-board/README.md)）。
+- **BOM 电阻料号**：R1–R4（50 mΩ）、R5（39 kΩ）、R7（68 kΩ）的元件 `Value` 与设计一致，但器件型号及 Manufacturer Part 仍沿用 10 kΩ 的 `0805W8F1002T5E`（C17414）。按 Value 手工装配不受影响；若依此 BOM 委外 PCBA，配单以料号为准，上述位号将被贴装为 10 kΩ。委外前须替换为与 Value 对应的正确料号。
+- **Gerber 版本**：仓库原 `gerber/power_expand.zip` 为 2026-10-09 导出的两铜层版本（仅含 `GTL`、`GBL`），与四层叠层不符。现已依据当前设计重新导出，包含 `Gerber_InnerLayer1.G1` 与 `Gerber_InnerLayer2.G2`，铜层文件共 4 个；同时补入原包缺失的 `Drill_NPTH_Through.DRL`。
+- **Gerber 待确认项**：四个铜层中各有 4 个坐标点位于板框之外（X 36.1–111.7 mm、Y −60.3–−111.6 mm），四层位置一致，推断为跨层遗留图元。板框本身（`GKO`）为规整的 100 mm × 100 mm。该图元不影响按板框裁切，但在清理并重新导出前不建议直接下单。
 - **电气参数**：输出电流极限、纹波、效率、温升等参数均为标称值，未经过实际测试
 - **保护功能**：过流、过压、短路、反接等保护功能未经过完整验证
 
