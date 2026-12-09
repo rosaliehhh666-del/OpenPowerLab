@@ -4,7 +4,7 @@
 
 ## 概述
 
-本固件实现 4 路电压和电流的实时采集、OLED 显示、串口输出，并预留校准与告警功能。
+本固件实现 4 路电流与 2 路电压的实时采集、OLED 显示、串口输出，并预留校准与告警功能。
 
 > [!NOTE]
 > 当前为骨架版本：采集链路、显示、按键已跑通，**校准系数与告警阈值仍为默认值**，测量精度未经过标准仪器比对。
@@ -49,13 +49,13 @@ firmware/
 ## 功能说明
 
 ### 电压电流采集
-- 4 路电压采集：68 kΩ / 10 kΩ 分压网络 + ADC（PA0–PA3）
-- 4 路电流采集：INA4181 差分放大 + ADC（PA4–PA7）
+- 2 路电压采集：39 kΩ / 10 kΩ（4.9:1）与 68 kΩ / 10 kΩ（7.8:1）分压 + ADC（PA4–PA5）
+- 4 路电流采集：INA4181 差分放大 + ADC（PA0–PA3）
 - 采样率：约 100 Hz（可配置）
 - 数据滤波：滑动平均滤波
 
 ### OLED 显示
-- 页面 0：4 路电压 / 电流 / 功率总览
+- 页面 0：四路电流与电压总览（电压通道当前为 2 路）
 - 页面 1：合计功率与详细参数
 - 按键切换页面
 
@@ -97,26 +97,25 @@ arm-none-eabi-gcc ...
 
 | MCU 引脚 | 功能 | 说明 |
 | --- | --- | --- |
-| PA0 | ADC_IN0 | 电压通道 1 |
-| PA1 | ADC_IN1 | 电压通道 2 |
-| PA2 | ADC_IN2 | 电压通道 3 |
-| PA3 | ADC_IN3 | 电压通道 4 |
-| PA4 | ADC_IN4 | 电流通道 1（INA4181 OUT1） |
-| PA5 | ADC_IN5 / SPI1_SCK | 电流通道 2（INA4181 OUT2）／OLED 时钟，**复用** |
-| PA6 | ADC_IN6 / SPI1_MISO | 电流通道 3（INA4181 OUT3）／OLED MISO（可选），**复用** |
-| PA7 | ADC_IN7 / SPI1_MOSI | 电流通道 4（INA4181 OUT4）／OLED 数据，**复用** |
-| PB0 | GPIO_Output | OLED DC（数据/命令选择） |
-| PB1 | GPIO_Output | OLED RES（复位） |
-| PB2 | GPIO_Output | OLED CS（片选） |
+| PA0 | ADC_IN0 | 电流通道 1（INA4181 OUT1） |
+| PA1 | ADC_IN1 | 电流通道 2（INA4181 OUT2） |
+| PA2 | ADC_IN2 | 电流通道 3（INA4181 OUT3） |
+| PA3 | ADC_IN3 | 电流通道 4（INA4181 OUT4） |
+| PA4 | ADC_IN4 | 电压通道 1：VCCBUCK（分压 4.9:1） |
+| PA5 | ADC_IN5 | 电压通道 2：ADJ（分压 7.8:1） |
+| PA6 | SPI1_SCK | OLED 时钟 |
+| PA7 | SPI1_MOSI | OLED 数据 |
+| PB0 | GPIO_Output | OLED CS（片选） |
+| PB1 | GPIO_Output | OLED DC（数据/命令选择） |
+| PB2 | GPIO_Output | OLED RES（复位） |
 | PA9 | USART1_TX | 串口发送 |
 | PA10 | USART1_RX | 串口接收 |
 | PC13 | GPIO_Input | 用户按键（低电平有效） |
-| PB12 | SWDIO | SWD 数据 |
-| PB13 | SWCLK | SWD 时钟 |
+| PA13 | SWDIO | SWD 数据 |
+| PA14 | SWCLK | SWD 时钟 |
 
-> [!WARNING]
-> PA5 / PA6 / PA7 同时承担 ADC 电流采样与 SPI1（OLED）功能，硬件上不能并行使用。
-> 当前固件按 SPI 初始化，此时 2–4 路电流采样将失效。最终版硬件需重新分配引脚（见根目录「已知问题与限制」）。
+> [!NOTE]
+> ADC 仅使用 IN0–IN5 六个通道；IN6 / IN7 位于 PA6 / PA7，该两脚用作 SPI1，不作模拟输入。电压监测当前为 2 路，扩展至 4 路的方案见 [rev B 规划](../docs/rev-b.md)。
 
 ## 串口协议
 

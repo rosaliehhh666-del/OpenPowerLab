@@ -6,7 +6,7 @@
  * @author      OpenPowerLab
  * @version     V0.1.0
  * @date        2024
- * @license     MIT
+ * @license     GPL-3.0-only
  ****************************************************************************************************
  */
 
@@ -26,23 +26,29 @@ extern "C" {
 #define SYSTICK_FREQ                1000          /* SysTick 1ms 中断 */
 
 /*============================================================================
- * ADC 通道配置 (电压检测: PA0-PA3, 电流检测: PA4-PA7)
+ * ADC 通道配置
+ *   CH0–CH3 (PA0–PA3) : INA4181 四路电流输出
+ *   CH4     (PA4)     : VCCBUCK 电压分压 (4.9:1)
+ *   CH5     (PA5)     : ADJ 电压分压 (7.8:1)
+ * 注: ADC_IN6 / IN7 位于 PA6 / PA7, 该两脚用作 SPI1, 不可再作模拟输入。
  *============================================================================*/
-#define ADC_NUM_CHANNELS            8     /* 总 ADC 通道数 */
-#define ADC_VOLTAGE_CH_START        0     /* 电压通道起始索引 (CH0-CH3) */
-#define ADC_CURRENT_CH_START        4     /* 电流通道起始索引 (CH4-CH7) */
-#define ADC_NUM_VOLTAGE_CH          4     /* 电压通道数 */
+#define ADC_NUM_CHANNELS            6     /* 总 ADC 通道数 */
+#define ADC_CURRENT_CH_START        0     /* 电流通道起始索引 (CH0–CH3) */
+#define ADC_VOLTAGE_CH_START        4     /* 电压通道起始索引 (CH4–CH5) */
 #define ADC_NUM_CURRENT_CH          4     /* 电流通道数 */
+#define ADC_NUM_VOLTAGE_CH          2     /* 电压通道数 */
 
 /* ADC 参考电压 (mV) — 需根据实际校准调整 */
 #define ADC_VREF_MV                 3300
 #define ADC_MAX_VALUE               4095  /* 12-bit ADC */
 
 /*============================================================================
- * 电压检测分压比
- * 分压网络: 68kΩ (上) + 10kΩ (下), 比例 = (68+10)/10 = 7.8
+ * 电压检测分压比 (按通道区分, 实测后分别校准)
+ *   CH4 (PA4, VCCBUCK): 39 kΩ + 10 kΩ = 4.9
+ *   CH5 (PA5, ADJ)    : 68 kΩ + 10 kΩ = 7.8
  *============================================================================*/
-#define VOLTAGE_DIVIDER_RATIO       7.8f  /* 电压分压比 (实测校准后调整) */
+#define VOLTAGE_DIVIDER_RATIO_VCCBUCK   4.9f
+#define VOLTAGE_DIVIDER_RATIO_ADJ       7.8f
 
 /*============================================================================
  * 电流检测参数
@@ -59,22 +65,21 @@ extern "C" {
 
 /*============================================================================
  * OLED 配置 (SPI1, 4 线 SPI + 软件片选)
- * 注意: PA5/PA6/PA7 与 ADC 电流采样通道 PA4-PA7 复用,
- *       两者不能同时使用, 最终版硬件需确认取舍 (见已知问题)
+ * 引脚: SCK = PA6, MOSI = PA7, CS = PB0, DC = PB1, RES = PB2
+ * 注: OLED 为单向写入, 不使用 MISO; SPI1 的 SCK / MOSI 占用 ADC_IN6 / IN7,
+ *     故不作模拟输入使用。
  *============================================================================*/
 #define OLED_SPI                    SPI1
-#define OLED_SPI_SCK_PIN            GPIO_PIN_5      /* PA5 - SPI1_SCK       */
+#define OLED_SPI_SCK_PIN            GPIO_PIN_6      /* PA6 - SPI1_SCK       */
 #define OLED_SPI_SCK_PORT           GPIOA
-#define OLED_SPI_MISO_PIN           GPIO_PIN_6      /* PA6 - SPI1_MISO (可选) */
-#define OLED_SPI_MISO_PORT          GPIOA
 #define OLED_SPI_MOSI_PIN           GPIO_PIN_7      /* PA7 - SPI1_MOSI      */
 #define OLED_SPI_MOSI_PORT          GPIOA
-#define OLED_DC_PIN                 GPIO_PIN_0      /* PB0 - 数据/命令选择   */
-#define OLED_DC_PORT                GPIOB
-#define OLED_RES_PIN                GPIO_PIN_1      /* PB1 - 复位 (低有效)   */
-#define OLED_RES_PORT               GPIOB
-#define OLED_CS_PIN                 GPIO_PIN_2      /* PB2 - 片选 (低有效)   */
+#define OLED_CS_PIN                 GPIO_PIN_0      /* PB0 - 片选 (低有效)   */
 #define OLED_CS_PORT                GPIOB
+#define OLED_DC_PIN                 GPIO_PIN_1      /* PB1 - 数据/命令选择   */
+#define OLED_DC_PORT                GPIOB
+#define OLED_RES_PIN                GPIO_PIN_2      /* PB2 - 复位 (低有效)   */
+#define OLED_RES_PORT               GPIOB
 
 /*============================================================================
  * UART 配置 (调试串口)

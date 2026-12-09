@@ -2,11 +2,11 @@
  ****************************************************************************************************
  * @file        adc.c
  * @brief       ADC 多通道采集驱动
- * @details     8 通道 ADC 扫描采集 + 滑动平均滤波
+ * @details     6 通道 ADC 扫描采集 + 滑动平均滤波
  * @author      OpenPowerLab
  * @version     V0.1.0
  * @date        2024
- * @license     MIT
+ * @license     GPL-3.0-only
  ****************************************************************************************************
  */
 
@@ -39,9 +39,9 @@ void ADC_Init(void)
     RCM_EnableAPB2PeriphClock(RCM_APB2_PERIPH_ADC1);
     RCM_EnableAHBPeriphClock(RCM_AHB_PERIPH_GPIOA);
 
-    /* 配置 PA0-PA7 为模拟输入 */
+    /* 配置 PA0–PA5 为模拟输入 (PA6 / PA7 用作 SPI1, 不作模拟输入) */
     gpioConfig.pin = GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 |
-                     GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7;
+                     GPIO_PIN_4 | GPIO_PIN_5;
     gpioConfig.mode = GPIO_MODE_ANALOG;
     GPIO_Config(GPIOA, &gpioConfig);
 
@@ -128,12 +128,18 @@ float ADC_GetVoltageMv(uint8_t ch)
 
 /*============================================================================
  * 电压通道: 经过分压比换算后的实际电压 (V)
- * ch: 0-3
+ * ch: 0 = VCCBUCK (4.9:1), 1 = ADJ (7.8:1)
  *============================================================================*/
+static const float s_voltage_divider_ratio[ADC_NUM_VOLTAGE_CH] = {
+    VOLTAGE_DIVIDER_RATIO_VCCBUCK,
+    VOLTAGE_DIVIDER_RATIO_ADJ
+};
+
 float ADC_GetVoltage(uint8_t ch)
 {
     if (ch >= ADC_NUM_VOLTAGE_CH) return 0.0f;
-    return (g_adc_channels[ch + ADC_VOLTAGE_CH_START].voltage_mv / 1000.0f) * VOLTAGE_DIVIDER_RATIO;
+    return (g_adc_channels[ch + ADC_VOLTAGE_CH_START].voltage_mv / 1000.0f)
+           * s_voltage_divider_ratio[ch];
 }
 
 /*============================================================================

@@ -5,7 +5,7 @@
  * @author      OpenPowerLab
  * @version     V0.1.0
  * @date        2024
- * @license     MIT
+ * @license     GPL-3.0-only
  ****************************************************************************************************
  */
 
@@ -55,7 +55,7 @@ static void Display_Page1(void)
     float total_p = 0;
     uint8_t ch;
 
-    for (ch = 0; ch < 4; ch++) {
+    for (ch = 0; ch < ADC_NUM_VOLTAGE_CH; ch++) {
         total_p += ADC_GetVoltage(ch) * INA4181_GetCurrent(ch);
     }
 

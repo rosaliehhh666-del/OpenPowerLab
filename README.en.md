@@ -49,8 +49,6 @@ OpenPowerLab is an open hardware project built around two complementary modules:
 1. **Power Supply Board** — three selectable DC inputs (one active at a time), multiple fixed-voltage rails, two independent adjustable outputs, and USB-C PD input support.
 2. **Power Expansion Board** — built around an APM32F030C8T6 (Arm Cortex-M0) MCU and an INA4181 quad-channel current-sense amplifier. It fans the incoming rails out to many connectors and provides real-time voltage/current monitoring.
 
-> 💬 *This is my first power supply board design. Many aspects still need refinement — please use it with care and feel free to point out issues.*
-
 Design files are created in **EasyEDA Pro**; the firmware is **C99** against the APM32 standard peripheral library. The shared editable project contains the power board (Board1) and monitoring expansion board (Board2). The repository includes BOMs and expansion firmware sources. A standalone expansion Gerber archive and a ready-to-build firmware project are pending. The expansion board has been built, and assembly photos are pending.
 
 ## Features

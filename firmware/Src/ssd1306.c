@@ -6,7 +6,7 @@
  * @author      OpenPowerLab
  * @version     V0.1.0
  * @date        2024
- * @license     MIT
+ * @license     GPL-3.0-only
  ****************************************************************************************************
  */
 
@@ -138,18 +138,13 @@ static void SPI_Init(void)
     RCM_EnableAHBPeriphClock(RCM_AHB_PERIPH_GPIOA);
     RCM_EnableAHBPeriphClock(RCM_AHB_PERIPH_GPIOB);
 
-    /* SPI 引脚: PA5=SCK, PA7=MOSI (复用功能) */
-    gpioConfig.pin = GPIO_PIN_5 | GPIO_PIN_7;
+    /* SPI 引脚: PA6=SCK, PA7=MOSI (复用功能) */
+    gpioConfig.pin = GPIO_PIN_6 | GPIO_PIN_7;
     gpioConfig.mode = GPIO_MODE_AF_PP;
     gpioConfig.speed = GPIO_SPEED_10MHz;
     GPIO_Config(GPIOA, &gpioConfig);
 
-    /* PA6 MISO (可选，上拉输入) */
-    gpioConfig.pin = GPIO_PIN_6;
-    gpioConfig.mode = GPIO_MODE_IN_PU;
-    GPIO_Config(GPIOA, &gpioConfig);
-
-    /* 控制引脚: DC(PB0), RES(PB1), CS(PB2) - 推挽输出 */
+    /* 控制引脚: CS(PB0), DC(PB1), RES(PB2) - 推挽输出 */
     gpioConfig.pin = OLED_DC_PIN | OLED_RES_PIN | OLED_CS_PIN;
     gpioConfig.mode = GPIO_MODE_OUT_PP;
     gpioConfig.speed = GPIO_SPEED_10MHz;
