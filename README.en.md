@@ -93,7 +93,7 @@ Design files are created in **EasyEDA Pro**; the firmware is **C99** against the
 | Debug | SWD / GPIO expansion | |
 | Supply | +5 V from the power board | |
 | Outputs | +5 V, +3.3 V, ±5 V, ADJ, BUCK | XH2.54-2P, grouped by rail |
-| Channels | 4 current + 2 voltage | 4 current (INA4181), 2 voltage (VCCBUCK, ADJ dividers) |
+| Channels | 4 current + 2 voltage | 4 current (INA4181), 2 voltage (VCCBUCK, ADJ dividers); the −5 V rail is not monitored |
 | PCB size | 100 mm × 100 mm | 2-layer |
 
 > [!NOTE]
