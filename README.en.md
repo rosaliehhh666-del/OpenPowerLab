@@ -151,10 +151,11 @@ OpenPowerLab/
 │   │   ├── README.md
 │   │   ├── BOM.csv
 │   │   ├── source/POWER.epro2   # EasyEDA Pro project
-│   │   └── gerber/power_expand.zip
+│   │   └── gerber/power-board.zip
 │   └── monitoring-board/        # Power expansion board
 │       ├── README.md
-│       └── BOM.csv
+│       ├── BOM.csv
+│       └── gerber/expansion-board.zip
 ├── firmware/                    # Firmware (expansion board)
 │   ├── README.md
 │   ├── Src/
@@ -185,7 +186,7 @@ cd OpenPowerLab
 ### 3. Fabricate
 
 1. Confirm the Gerber export matches the current design
-2. Submit `hardware/power-board/gerber/power_expand.zip` to a PCB vendor
+2. Submit `hardware/power-board/gerber/power-board.zip` to a PCB vendor (the expansion board is `hardware/monitoring-board/gerber/expansion-board.zip`)
 3. Order components from the BOM
 
 ### 4. First power-up

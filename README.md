@@ -162,10 +162,12 @@ OpenPowerLab/
 │   │   ├── source/
 │   │   │   └── POWER.epro2      # EasyEDA Pro 工程源文件
 │   │   └── gerber/
-│   │       └── power_expand.zip # Gerber 制板文件
+│   │       └── power-board.zip   # Gerber 制板文件（四层）
 │   └── monitoring-board/        # 电源拓展板
 │       ├── README.md            # 拓展板详细说明
-│       └── BOM.csv              # 物料清单
+│       ├── BOM.csv              # 物料清单
+│       └── gerber/
+│           └── expansion-board.zip # Gerber 制板文件（两层）
 ├── firmware/                    # 固件源码（电源拓展板）
 │   ├── README.md                # 固件说明
 │   ├── Src/                     # 源代码
@@ -201,7 +203,7 @@ cd OpenPowerLab
 ### 3. 制板打样
 
 1. 确认 Gerber 文件版本与设计一致
-2. 使用 `hardware/power-board/gerber/power_expand.zip` 提交 PCB 厂商
+2. 使用 `hardware/power-board/gerber/power-board.zip` 提交 PCB 厂商（拓展板为 `hardware/monitoring-board/gerber/expansion-board.zip`）
 3. 按照 BOM 清单采购元器件
 
 ### 4. 上电测试

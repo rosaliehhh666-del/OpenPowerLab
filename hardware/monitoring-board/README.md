@@ -202,7 +202,7 @@
 | --- | --- |
 | `BOM.csv` | 物料清单 |
 | [POWER.epro2](../power-board/source/POWER.epro2) | 两块板共用的嘉立创EDA可编辑源工程 |
-| `gerber/` | Gerber 制板文件（待上传） |
+| `gerber/expansion-board.zip` | Gerber 制板文件（两层，用于 PCB 生产） |
 
 ## 已知问题与 TODO
 

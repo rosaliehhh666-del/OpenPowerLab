@@ -14,6 +14,8 @@
 - 拓展板监测通道标注为 4 路电流 + 2 路电压（VCCBUCK 分压 4.9:1、ADJ 分压 7.8:1）
 - 修正拓展板引脚分配：PA0–PA3 为 INA4181 电流输出，PA4 / PA5 为电压分压输入，PA6 / PA7 为 SPI1（OLED），PB0–PB2 为 OLED 控制信号
 - 电源板器件清单补充 `LMR14050SDDAR`（U15）
+- 拓展板 Gerber 发布：`hardware/monitoring-board/gerber/expansion-board.zip`（两层，含 PTH 与过孔钻孔文件）
+- 电源板 Gerber 更名为 `power-board.zip`，避免与拓展板文件混淆
 - 已知问题补充：两块板的电阻 `Value` 与器件料号不一致；U19 / U57（WH148）固定脚位于板框之外
 
 ### 许可证 (License)

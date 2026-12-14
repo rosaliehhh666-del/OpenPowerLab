@@ -163,7 +163,7 @@ BOM 字段说明：
 | 文件/目录 | 说明 |
 | --- | --- |
 | `source/POWER.epro2` | EasyEDA Pro 工程源文件（原理图 + PCB） |
-| `gerber/power_expand.zip` | Gerber 制板文件（用于 PCB 生产） |
+| `gerber/power-board.zip` | Gerber 制板文件（四层，用于 PCB 生产） |
 | `BOM.csv` | 物料清单 |
 
 ## 制板说明
