@@ -69,6 +69,9 @@
 | Q1/Q2/Q3 | AO4407A | P-MOSFET | 反接保护 |
 | U2 | SMBJ33A | TVS 二极管 | 总线瞬态电压抑制 |
 
+> [!WARNING]
+> D1–D3 钳位点为 15 V，低于标称输入上限 20 V。20 V 输入时稳压管长时间导通会烧毁（实测记录见 [testing.md](testing.md) T-04），rev B 修正方案见 [rev-b.md](rev-b.md)。
+
 **反接保护原理**：
 - 正接时：VGS 为负，P-MOS 导通，电源正常通过
 - 反接时：VGS 为正，P-MOS 关断，切断电源回路
