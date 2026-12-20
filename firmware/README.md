@@ -115,7 +115,7 @@ arm-none-eabi-gcc ...
 | PA14 | SWCLK | SWD 时钟 |
 
 > [!NOTE]
-> ADC 仅使用 IN0–IN5 六个通道；IN6 / IN7 位于 PA6 / PA7，该两脚用作 SPI1，不作模拟输入。电压监测当前为 2 路，扩展至 4 路的方案见 [rev B 规划](../docs/rev-b.md)。
+> ADC 仅使用 IN0–IN5 六个通道；IN6 / IN7 位于 PA6 / PA7，该两脚用作 SPI1，不作模拟输入。电压监测当前为 2 路；rev B（方案 B）改为 4 路电压 + 4 路电流、测量移至电源板，方案见 [rev B 规划](../docs/rev-b.md)。
 
 ## 串口协议
 
